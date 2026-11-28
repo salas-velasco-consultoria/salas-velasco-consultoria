@@ -162,6 +162,45 @@
     }
     .contact-link:hover { border-color: var(--border-hover); color: var(--text); }
 
+    /* SERVICES — entry point + paths */
+    .services-intro { margin-bottom: 2rem; }
+    .entry-card { border: 0.5px solid var(--border-hover); border-radius: 12px; padding: 1.75rem; background: var(--bg-secondary); margin-bottom: 2.25rem; }
+    .entry-step { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.6rem; }
+    .entry-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 0.6rem; }
+    .entry-head h3 { font-size: 18px; font-weight: 500; color: var(--text); }
+    .entry-tag { font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; background: var(--text); color: var(--bg); border-radius: 20px; padding: 4px 12px; }
+    .entry-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; max-width: 680px; }
+    .paths-label { font-size: 13px; color: var(--text); font-weight: 500; margin-bottom: 1rem; }
+    .paths-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .path-card { display: flex; flex-direction: column; }
+    .path-card p { flex-grow: 1; }
+    .path-role { font-size: 12px; color: var(--text); border-top: 0.5px solid var(--border); padding-top: 0.9rem; margin-top: 1.1rem; font-weight: 500; }
+
+    /* FIT — client qualification */
+    .fit-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0.5rem 0 2.25rem; }
+    .fit-list li { font-size: 15px; color: var(--text); padding-left: 28px; position: relative; line-height: 1.55; }
+    .fit-list li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 11px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+    .fit-check { border: 0.5px solid var(--border); border-radius: 12px; padding: 1.75rem; }
+    .fit-q { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 1rem; }
+    .fit-options { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+    .fit-opt { font-family: inherit; font-size: 13px; color: var(--text); background: var(--bg); border: 0.5px solid var(--border-hover); border-radius: 8px; padding: 12px 10px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .fit-opt:hover { background: var(--bg-secondary); }
+    .fit-opt.selected { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .fit-result { margin-top: 1.25rem; padding: 1.25rem; border-radius: 8px; background: var(--bg-secondary); }
+    .fit-result p { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 1rem; }
+    .fit-note { font-size: 12px; color: var(--text-tertiary); margin-top: 1rem; }
+    .form-group select { background: var(--bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 14px; color: var(--text); font-family: inherit; width: 100%; }
+    .form-group select:focus { outline: none; border-color: var(--border-hover); }
+
+    @media (max-width: 860px) {
+      .paths-grid { grid-template-columns: 1fr; }
+      .fit-options { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .entry-card, .fit-check { padding: 1.25rem; }
+      .fit-list li { font-size: 14px; }
+    }
+
     /* FOOTER */
     footer { text-align: center; padding: 2rem; font-size: 12px; color: var(--text-tertiary); border-top: 0.5px solid var(--border); letter-spacing: 0.3px; }
 
@@ -215,6 +254,7 @@
   <div class="nav-links" id="nav-menu">
     <a href="#about"    id="nav-about">Sobre mí</a>
     <a href="#services" id="nav-services">Servicios</a>
+    <a href="#fit"      id="nav-fit">¿Es para ti?</a>
     <a href="#contact"  id="nav-contact">Contacto</a>
   </div>
   <div class="nav-right">
@@ -272,28 +312,52 @@
 <!-- SERVICES -->
 <div class="section" id="services">
   <p class="section-label" id="services-label">Servicios</p>
-  <h2 id="services-h2">Cómo puedo ayudarte</h2>
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
-      <h3 id="s1-title">DO fraccional</h3>
-      <p id="s1-body">Liderazgo operativo de alto nivel sin el costo de un ejecutivo de tiempo completo. Ideal para empresas en crecimiento que necesitan estructura y dirección ejecutiva.</p>
+  <h2 id="services-h2">Todo parte de un análisis de madurez</h2>
+  <p class="about-body services-intro" id="services-intro">Antes de proponer cualquier solución, evalúo en qué etapa está tu empresa: cómo genera, entrega y captura valor, y qué tan definidas están sus prácticas. El resultado indica cuál de tres caminos tiene más sentido.</p>
+  <div class="entry-card">
+    <div class="entry-step" id="entry-step">Punto de partida</div>
+    <div class="entry-head"><h3 id="entry-title">Análisis de madurez empresarial</h3><span class="entry-tag" id="entry-tag">Sin costo</span></div>
+    <p id="entry-body">Evaluación estructurada de tu modelo de negocio —sus nueve bloques más propósito, talento e impacto— en una escala de 0 (desconocimiento) a 5 (mejora continua). Obtienes un mapa claro de brechas y prioridades.</p>
+  </div>
+  <p class="paths-label" id="paths-label">Según el resultado, uno de tres caminos:</p>
+  <div class="paths-grid">
+    <div class="service-card path-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M2 7l10-4 10 4-10 4-10-4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg></div>
+      <h3 id="p1-title">Talleres</h3>
+      <p id="p1-body">Cuando la brecha es de conocimiento. Sesiones prácticas para que tu equipo domine un tema específico y lo aplique de inmediato.</p>
+      <div class="path-role" id="p1-role">Tu equipo aprende y aplica</div>
     </div>
-    <div class="service-card">
+    <div class="service-card path-card">
       <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-      <h3 id="s2-title">Diseño de modelo de operaciones</h3>
-      <p id="s2-body">Construcción y rediseño de modelos de negocio y operativos que soporten el crecimiento, mejoren la eficiencia y reduzcan el riesgo estructural y financiero.</p>
+      <h3 id="p2-title">Consultoría</h3>
+      <p id="p2-body">Cuando necesitas diseñar la solución. Diseño soluciones a la medida y acompaño su implementación junto con tu equipo directivo, con un número fijo de horas y una tarifa fija.</p>
+      <div class="path-role" id="p2-role">Tú decides; yo diseño y acompaño</div>
     </div>
-    <div class="service-card">
-      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-      <h3 id="s3-title">Mejora de desempeño y procesos</h3>
-      <p id="s3-body">Diagnóstico y optimización de procesos clave, sistemas de gestión del desempeño y marcos de ejecución para equipos multifuncionales.</p>
+    <div class="service-card path-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+      <h3 id="p3-title">DO fraccional</h3>
+      <p id="p3-body">Cuando necesitas a alguien que responda por el resultado. Asumo la dirección de operaciones con responsabilidad directa sobre los resultados, a una fracción del costo de un ejecutivo de tiempo completo.</p>
+      <div class="path-role" id="p3-role">Respondo por los resultados</div>
     </div>
-    <div class="service-card">
-      <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
-      <h3 id="s4-title">Consultoría directiva</h3>
-      <p id="s4-body">Acompañamiento estratégico a fundadores y directivos en decisiones operativas críticas, con foco en ejecución práctica y resultados medibles.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- FIT — filtro de clientes potenciales -->
+<div class="section" id="fit">
+  <p class="section-label" id="fit-label">¿Es para tu empresa?</p>
+  <h2 id="fit-h2">Trabajo con empresas que ya tienen tracción</h2>
+  <p class="about-body" id="fit-intro">Para que la inversión tenga retorno, me enfoco en un perfil específico de empresa:</p>
+  <ul class="fit-list" id="fit-list"></ul>
+  <div class="fit-check">
+    <p class="fit-q" id="fit-q">¿Cuáles son los ingresos anuales de tu empresa?</p>
+    <div class="fit-options" id="fit-options"></div>
+    <div class="fit-result" id="fit-result" hidden>
+      <p id="fit-result-text"></p>
+      <a class="btn-dark" href="#contact" id="fit-result-cta"></a>
     </div>
+    <p class="fit-note" id="fit-note">Esta información solo sirve como referencia para orientar la conversación.</p>
   </div>
 </div>
 
@@ -313,7 +377,7 @@
 <div class="contact-box" id="contact">
   <p class="section-label" id="contact-label" style="text-align:center;">Contacto</p>
   <h2 id="contact-h2">¿Listo para transformar tus operaciones?</h2>
-  <p id="contact-body">Platiquemos sobre los retos de tu empresa y cómo puedo ayudarte a construir una operación más sólida y escalable.</p>
+  <p id="contact-body">Cuéntame sobre tu empresa y el reto que quieres resolver. Si está dentro del perfil, agendamos el análisis de madurez sin costo.</p>
 
   <div class="form-success" id="form-success">✓ Mensaje enviado. Te responderé a la brevedad.</div>
 
@@ -323,6 +387,15 @@
       <label for="form-email-input" id="form-email-label">Tu dirección de correo</label>
       <input type="email" id="form-email-input" name="email" placeholder="nombre@empresa.com" required>
     </div>
+    <div class="form-group">
+      <label for="form-company-input" id="form-company-label">Empresa</label>
+      <input type="text" id="form-company-input" name="company" placeholder="Nombre de tu empresa">
+    </div>
+    <div class="form-group">
+      <label for="form-revenue-input" id="form-revenue-label">Ingresos anuales</label>
+      <select id="form-revenue-input" name="annual_revenue" required></select>
+    </div>
+    <input type="hidden" name="site_language" id="form-lang-input" value="es">
     <div class="form-group">
       <label for="form-msg-input" id="form-msg-label">Mensaje</label>
       <textarea id="form-msg-input" name="message" placeholder="Cuéntame sobre tu empresa y el reto que quieres resolver..." required></textarea>
@@ -390,22 +463,36 @@
       'pill-3':'Gestión del desempeño','pill-4':'Ejecución interfuncional',
       'pill-5':'Equipos remotos','pill-6':'Reducción de riesgo estructural',
       'pill-7':'DO fraccional','pill-8':'Escala operativa',
-      'services-label':'Servicios','services-h2':'Cómo puedo ayudarte',
-      's1-title':'DO fraccional',
-      's1-body':'Liderazgo operativo de alto nivel sin el costo de un ejecutivo de tiempo completo. Ideal para empresas en crecimiento que necesitan estructura y dirección ejecutiva.',
-      's2-title':'Diseño de modelo de operaciones',
-      's2-body':'Construcción y rediseño de modelos de negocio y operativos que soporten el crecimiento, mejoren la eficiencia y reduzcan el riesgo estructural y financiero.',
-      's3-title':'Mejora de desempeño y procesos',
-      's3-body':'Diagnóstico y optimización de procesos clave, sistemas de gestión del desempeño y marcos de ejecución para equipos multifuncionales.',
-      's4-title':'Consultoría directiva',
-      's4-body':'Acompañamiento estratégico a fundadores y directivos en decisiones operativas críticas, con foco en ejecución práctica y resultados medibles.',
+      'services-label':'Servicios',
+      'nav-fit':'¿Es para ti?',
+      'services-h2':'Todo parte de un análisis de madurez',
+      'services-intro':'Antes de proponer cualquier solución, evalúo en qué etapa está tu empresa: cómo genera, entrega y captura valor, y qué tan definidas están sus prácticas. El resultado indica cuál de tres caminos tiene más sentido.',
+      'entry-step':'Punto de partida','entry-title':'Análisis de madurez empresarial','entry-tag':'Sin costo',
+      'entry-body':'Evaluación estructurada de tu modelo de negocio —sus nueve bloques más propósito, talento e impacto— en una escala de 0 (desconocimiento) a 5 (mejora continua). Obtienes un mapa claro de brechas y prioridades.',
+      'paths-label':'Según el resultado, uno de tres caminos:',
+      'p1-title':'Talleres',
+      'p1-body':'Cuando la brecha es de conocimiento. Sesiones prácticas para que tu equipo domine un tema específico y lo aplique de inmediato.',
+      'p1-role':'Tu equipo aprende y aplica',
+      'p2-title':'Consultoría',
+      'p2-body':'Cuando necesitas diseñar la solución. Diseño soluciones a la medida y acompaño su implementación junto con tu equipo directivo, con un número fijo de horas y una tarifa fija.',
+      'p2-role':'Tú decides; yo diseño y acompaño',
+      'p3-title':'DO fraccional',
+      'p3-body':'Cuando necesitas a alguien que responda por el resultado. Asumo la dirección de operaciones con responsabilidad directa sobre los resultados, a una fracción del costo de un ejecutivo de tiempo completo.',
+      'p3-role':'Respondo por los resultados',
+      'fit-label':'¿Es para tu empresa?',
+      'fit-h2':'Trabajo con empresas que ya tienen tracción',
+      'fit-intro':'Para que la inversión tenga retorno, me enfoco en un perfil específico de empresa:',
+      'fit-q':'¿Cuáles son los ingresos anuales de tu empresa?',
+      'fit-note':'Esta información solo sirve como referencia para orientar la conversación.',
+      'form-company-label':'Empresa','form-company-ph':'Nombre de tu empresa',
+      'form-revenue-label':'Ingresos anuales','form-revenue-ph':'Selecciona un rango',
       'why-label':'Por qué trabajar conmigo',
       'why-quote':'"Combino visión estratégica con ejecución práctica. No entrego presentaciones — entrego sistemas que funcionan."',
       'why-attr':'— Israel Salas Velasco, DO y Consultor',
       'why-body':'Mi diferenciador es la capacidad de operar tanto a nivel estratégico como en los detalles de implementación. Entiendo que cada empresa es diferente, por lo que mis soluciones se adaptan al contexto, la cultura y el momento de cada organización — sin fórmulas genéricas.',
       'contact-label':'Contacto',
       'contact-h2':'¿Listo para transformar tus operaciones?',
-      'contact-body':'Platiquemos sobre los retos de tu empresa y cómo puedo ayudarte a construir una operación más sólida y escalable.',
+      'contact-body':'Cuéntame sobre tu empresa y el reto que quieres resolver. Si está dentro del perfil, agendamos el análisis de madurez sin costo.',
       'form-email-label':'Tu dirección de correo','form-email-ph':'nombre@empresa.com',
       'form-msg-label':'Mensaje','form-msg-ph':'Cuéntame sobre tu empresa y el reto que quieres resolver...',
       'form-submit':'Enviar mensaje','form-success-txt':'✓ Mensaje enviado. Te responderé a la brevedad.',
@@ -429,28 +516,116 @@
       'pill-3':'Performance management','pill-4':'Cross-functional execution',
       'pill-5':'Remote teams','pill-6':'Structural risk reduction',
       'pill-7':'Fractional COO','pill-8':'Operational scaling',
-      'services-label':'Services','services-h2':'How I can help you',
-      's1-title':'Fractional COO',
-      's1-body':'High-level operational leadership without the cost of a full-time executive. Ideal for growing companies that need structure and executive direction.',
-      's2-title':'Operating model design',
-      's2-body':'Building and redesigning business and operating models that support growth, improve efficiency, and reduce structural and financial risk.',
-      's3-title':'Process & performance improvement',
-      's3-body':'Diagnosis and optimization of key processes, performance management systems, and execution frameworks for cross-functional teams.',
-      's4-title':'Fractional C-Suite Consultanty',
-      's4-body':'Strategic support for founders and executives in critical operational decisions, with a focus on practical execution and measurable results.',
+      'services-label':'Services',
+      'nav-fit':'Is it a fit?',
+      'services-h2':'Everything starts with a diagnostic',
+      'services-intro':'Before proposing any solution, I assess where your firm stands: how it generates, delivers and captures value, and how well-defined its practices really are. The result shows which of three paths makes the most sense.',
+      'entry-step':'Starting point','entry-title':'Operational Diagnostic','entry-tag':'Fixed fee',
+      'entry-body':'Working sessions with owners and staff, process mapping, and a quantified estimate of what inefficiencies are costing your firm — scored on a maturity scale from 0 (unknown) to 5 (continuous improvement). You get a clear map of gaps and priorities.',
+      'paths-label':'Depending on the result, one of three paths:',
+      'p1-title':'Workshops',
+      'p1-body':'When the gap is knowledge. Hands-on sessions so your team masters a specific topic and applies it right away.',
+      'p1-role':'Your team learns and applies',
+      'p2-title':'Consulting',
+      'p2-body':'When you need the solution designed. I design tailored solutions and support implementation alongside your leadership team, with a fixed number of hours at a fixed fee.',
+      'p2-role':'You decide; I design and support',
+      'p3-title':'Fractional COO',
+      'p3-body':'When you need someone accountable for the outcome. I take on operations leadership with direct accountability for results, at a fraction of the cost of a full-time executive.',
+      'p3-role':'I own the results',
+      'fit-label':'Is it a fit?',
+      'fit-h2':'I work with law firms that already have traction',
+      'fit-intro':'To make sure the engagement pays for itself, I focus on a specific firm profile:',
+      'fit-q':"What is your firm's annual revenue?",
+      'fit-note':'This is for reference only, to help steer our first conversation.',
+      'form-company-label':'Firm','form-company-ph':'Your firm name',
+      'form-revenue-label':'Annual revenue','form-revenue-ph':'Select a range',
       'why-label':'Why work with me',
       'why-quote':'"I combine strategic vision with practical execution. I don\'t deliver presentations — I deliver systems that work."',
       'why-attr':'— Israel Salas Velasco, Fractional COO & C-Suite Consultant',
       'why-body':'My differentiator is the ability to operate at both the strategic level and the implementation details. I understand that every company is different, so my solutions adapt to the context, culture, and stage of each organization — no generic formulas.',
       'contact-label':'Contact',
       'contact-h2':'Ready to transform your operations?',
-      'contact-body':"Let's talk about your company's challenges and how I can help you build a stronger, more scalable operation.",
+      'contact-body':"Tell me about your firm and the challenge you want to solve. If it's a fit, we'll schedule a free 30-minute discovery call.",
       'form-email-label':'Your email address','form-email-ph':'name@company.com',
       'form-msg-label':'Message','form-msg-ph':'Tell me about your company and the challenge you want to solve...',
       'form-submit':'Send message','form-success-txt':"✓ Message sent. I'll get back to you shortly.",
       'footer-txt':'© 2026 Israel Salas Velasco — Querétaro, México','html-lang':'en'
     }
   };
+
+  // ── Filtro de clientes potenciales: criterios por mercado ───────
+  //   ES (México) → PyMEs de cualquier giro, MXN  ·  EN (EE.UU.) → despachos de abogados, USD
+  const FIT = {
+    es: {
+      criteria: [
+        'PyME mexicana de cualquier giro: servicios, comercio o industria',
+        'Ingresos anuales a partir de <strong>MXN 3 millones</strong>',
+        'Dueño o director dispuesto a participar en el análisis'
+      ],
+      options: [
+        { v: 'MXN <3M',   label: 'Menos de MXN 3 M',  r: 'low' },
+        { v: 'MXN 3-5M',  label: 'MXN 3 – 5 M',       r: 'fit' },
+        { v: 'MXN 6-20M', label: 'MXN 6 – 20 M',      r: 'fit' },
+        { v: 'MXN 21M+',  label: 'MXN 21 M o más',    r: 'fit' }
+      ],
+      results: {
+        fit:  { text: 'Tu empresa está dentro del perfil con el que trabajo. El siguiente paso es el <strong>análisis de madurez sin costo</strong>: escríbeme y lo agendamos.', cta: 'Solicitar análisis', href: '#contact' },
+        low:  { text: 'Por ahora, mi servicio difícilmente tendría el retorno que tu empresa necesita. Te invito a seguir mis publicaciones en LinkedIn; cuando tu empresa supere los MXN 3 millones anuales, con gusto platicamos.', cta: 'Seguir en LinkedIn', href: 'https://www.linkedin.com/in/israel-s-018b58181' }
+      }
+    },
+    en: {
+      criteria: [
+        'U.S. law firm, small to mid-size',
+        'Annual revenue between <strong>USD 500K and USD 2.5M</strong>',
+        'A managing partner or owner ready to take part in the diagnostic'
+      ],
+      options: [
+        { v: 'USD <500K',     label: 'Under USD 500K',     r: 'low'  },
+        { v: 'USD 500K-1M',   label: 'USD 500K – 1M',      r: 'fit'  },
+        { v: 'USD 1M-2.5M',   label: 'USD 1M – 2.5M',      r: 'fit'  },
+        { v: 'USD >2.5M',     label: 'Over USD 2.5M',      r: 'high' }
+      ],
+      results: {
+        fit:  { text: "Your firm is within the profile I work with. The next step is a <strong>free 30-minute discovery call</strong> — send me a note and we'll schedule it.", cta: 'Book a discovery call', href: '#contact' },
+        low:  { text: "At this stage, a fractional engagement is unlikely to pay for itself. Follow my posts on LinkedIn — once your firm passes USD 500K in annual revenue, I'd be glad to talk.", cta: 'Follow on LinkedIn', href: 'https://www.linkedin.com/in/israel-s-018b58181' },
+        high: { text: "Firms above USD 2.5M usually call for a different engagement model. Reach out anyway and we'll see whether there's a fit.", cta: 'Get in touch', href: '#contact' }
+      }
+    }
+  };
+  let fitChoice = null;
+
+  function renderFit(lang) {
+    const f = FIT[lang];
+    document.getElementById('fit-list').innerHTML = f.criteria.map(c => '<li>' + c + '</li>').join('');
+    const box = document.getElementById('fit-options');
+    box.innerHTML = '';
+    f.options.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'fit-opt'; b.textContent = o.label;
+      b.addEventListener('click', () => chooseFit(i));
+      box.appendChild(b);
+    });
+    // Rango de ingresos en el formulario (mismas opciones, misma moneda)
+    const sel = document.getElementById('form-revenue-input');
+    sel.innerHTML = '<option value="" disabled selected>' + T[lang]['form-revenue-ph'] + '</option>' +
+      f.options.map(o => '<option value="' + o.v + '">' + o.label + '</option>').join('');
+    document.getElementById('form-lang-input').value = lang;
+    fitChoice = null;
+    document.getElementById('fit-result').hidden = true;
+  }
+
+  function chooseFit(i) {
+    const f = FIT[currentLang], o = f.options[i], res = f.results[o.r];
+    fitChoice = i;
+    document.querySelectorAll('.fit-opt').forEach((b, j) => b.classList.toggle('selected', j === i));
+    document.getElementById('fit-result-text').innerHTML = res.text;
+    const cta = document.getElementById('fit-result-cta');
+    cta.textContent = res.cta; cta.href = res.href;
+    const ext = res.href.startsWith('http');
+    cta.target = ext ? '_blank' : ''; cta.rel = ext ? 'noopener' : '';
+    document.getElementById('fit-result').hidden = false;
+    document.getElementById('form-revenue-input').value = o.v;
+  }
 
   let currentLang = 'es';
 
@@ -478,7 +653,9 @@
     set('about-p1', t['about-p1']); set('about-p2', t['about-p2']);
     for (let i = 1; i <= 8; i++) set('pill-' + i, t['pill-' + i]);
     set('services-label', t['services-label']); set('services-h2', t['services-h2']);
-    for (let i = 1; i <= 4; i++) { set('s'+i+'-title', t['s'+i+'-title']); set('s'+i+'-body', t['s'+i+'-body']); }
+    ["nav-fit", "services-intro", "entry-step", "entry-title", "entry-tag", "entry-body", "paths-label", "p1-title", "p1-body", "p1-role", "p2-title", "p2-body", "p2-role", "p3-title", "p3-body", "p3-role", "fit-label", "fit-h2", "fit-intro", "fit-q", "fit-note", "form-company-label", "form-revenue-label"].forEach(id => set(id, t[id]));
+    document.getElementById('form-company-input').placeholder = t['form-company-ph'];
+    renderFit(lang);
     set('why-label', t['why-label']); set('why-quote', t['why-quote']);
     set('why-attr',  t['why-attr']);  set('why-body',  t['why-body']);
     set('contact-label', t['contact-label']); set('contact-h2', t['contact-h2']); set('contact-body', t['contact-body']);
@@ -489,6 +666,7 @@
     set('form-submit-btn', t['form-submit']); set('form-success', t['form-success-txt']);
     set('footer-txt', t['footer-txt']);
   }
+  applyLang('es');
 </script>
 
 </body>
