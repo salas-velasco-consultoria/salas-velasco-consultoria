@@ -24,7 +24,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="es_MX">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "SV Consultoría", "alternateName": "Salas Velasco Consultoría", "url": "https://svconsultoria.com/en/", "logo": "https://svconsultoria.com/img/sv-simbolo.svg", "image": "https://svconsultoria.com/img/og-en.jpg", "description": "Business consulting and fractional operations leadership for U.S. law firms with USD 500K–2.5M in annual revenue: operational diagnostic, consulting and fractional COO engagements.", "address": {"@type": "PostalAddress", "addressLocality": "Querétaro", "addressRegion": "Querétaro", "addressCountry": "MX"}, "areaServed": [{"@type": "Country", "name": "Mexico"}, {"@type": "Country", "name": "United States"}], "availableLanguage": ["es", "en"], "founder": {"@type": "Person", "name": "Israel Salas Velasco", "jobTitle": "Founder & Managing Director", "image": "https://svconsultoria.com/img/fundador-israel-salas-velasco.jpg", "sameAs": ["https://www.linkedin.com/in/israel-s-018b58181"]}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "SV Consultoría", "alternateName": "Salas Velasco Consultoría", "url": "https://svconsultoria.com/en/", "logo": "https://svconsultoria.com/img/sv-simbolo.svg", "image": "https://svconsultoria.com/img/og-en.jpg", "description": "Business consulting and fractional operations leadership for U.S. law firms with USD 500K–2.5M in annual revenue: operational diagnostic, consulting and fractional COO engagements.", "address": {"@type": "PostalAddress", "addressLocality": "Querétaro", "addressRegion": "Querétaro", "addressCountry": "MX"}, "areaServed": [{"@type": "Country", "name": "Mexico"}, {"@type": "Country", "name": "United States"}], "availableLanguage": ["es", "en"], "founder": {"@type": "Person", "name": "Israel Salas Velasco", "jobTitle": "Founder & CEO", "image": "https://svconsultoria.com/img/fundador-israel-salas-velasco.jpg", "sameAs": ["https://www.linkedin.com/in/israel-s-018b58181"]}}</script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -223,6 +223,7 @@
       .contact-form { max-width: 100%; }
     }
   
+    html, body { overflow-x: clip; }
     /* MARCA EN LA BARRA */
     .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
     .nav-logo { width: 46px; height: 47px; flex-shrink: 0; }
@@ -244,17 +245,18 @@
 
     /* FUNDADOR — banner */
     .founder-section { max-width: 1000px; }
-    .founder-banner { position: relative; height: 380px; border-radius: 16px; overflow: hidden; margin-bottom: 2.25rem;
-      background: url('/img/fundador-portada.jpg') 70% 30% / cover no-repeat; display: flex; align-items: flex-end; }
+    .founder-banner { position: relative; height: 400px; overflow: hidden; margin: 0 calc(50% - 50vw) 2.25rem; width: 100vw;
+      background: url('/img/fundador-portada.jpg') right max(0px, calc(50vw - 500px)) top / auto 100% no-repeat, url('/img/fundador-fondo.png') 0 0 / 100% 100% repeat-x; display: flex; align-items: flex-end; }
     .founder-banner::after { content: ''; position: absolute; inset: 0;
       background: linear-gradient(to right, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.35) 35%, rgba(255,255,255,0) 55%); }
-    .founder-banner-text { position: relative; z-index: 1; padding: 2rem 2.25rem; }
+    .founder-banner-text { position: relative; z-index: 1; padding: 2.5rem max(2.5rem, calc((100vw - 1000px) / 2 + 2.5rem)); }
     .founder-banner .founder-name { font-size: 30px; }
     .founder-banner .founder-role { margin-bottom: 0; }
     .founder-section .founder-bio p { max-width: 760px; }
     .founder-head-m { display: none; }
     @media (max-width: 640px) {
-      .founder-banner { height: 240px; background-position: 74% 25%; margin-bottom: 1.25rem; }
+      .founder-banner { height: 240px; background-position: 72% top, 0 0; background-size: cover, auto; margin-bottom: 1.25rem; }
+      .founder-banner-text { padding-left: 1.5rem; }
       .founder-banner::after, .founder-banner-text { display: none; }
       .founder-head-m { display: block; margin-bottom: 1rem; }
       .founder-head-m .founder-name { font-size: 22px; }
@@ -424,12 +426,12 @@
   <div class="founder-banner" role="img" aria-label="Israel Salas Velasco, founder of SV Consultoría">
     <div class="founder-banner-text">
       <h2 class="founder-name">Israel Salas Velasco</h2>
-      <p class="founder-role">Founder &amp; Managing Director</p>
+      <p class="founder-role">Founder &amp; CEO</p>
     </div>
   </div>
   <div class="founder-head-m">
     <p class="founder-name">Israel Salas Velasco</p>
-    <p class="founder-role">Founder &amp; Managing Director</p>
+    <p class="founder-role">Founder &amp; CEO</p>
   </div>
   <div class="founder-bio">
       <p>Israel Salas Velasco founded SV Consultoría to bring growing firms the structure and execution discipline that usually only large organizations can afford. He has more than 15 years of experience in operations leadership, commercial strategy, and team building in Mexico and the United States.</p>
