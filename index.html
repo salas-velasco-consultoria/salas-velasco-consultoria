@@ -242,7 +242,24 @@
     .hero-body { text-shadow: none; color: #333; font-weight: 400; }
     .hero-symbol { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); width: min(38vw, 420px); height: auto; z-index: 0; }
 
-    /* FUNDADOR */
+    /* FUNDADOR — banner */
+    .founder-section { max-width: 1000px; }
+    .founder-banner { position: relative; height: 380px; border-radius: 16px; overflow: hidden; margin-bottom: 2.25rem;
+      background: url('/img/fundador-portada.jpg') 70% 30% / cover no-repeat; display: flex; align-items: flex-end; }
+    .founder-banner::after { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.35) 35%, rgba(255,255,255,0) 55%); }
+    .founder-banner-text { position: relative; z-index: 1; padding: 2rem 2.25rem; }
+    .founder-banner .founder-name { font-size: 30px; }
+    .founder-banner .founder-role { margin-bottom: 0; }
+    .founder-section .founder-bio p { max-width: 760px; }
+    .founder-head-m { display: none; }
+    @media (max-width: 640px) {
+      .founder-banner { height: 240px; background-position: 74% 25%; margin-bottom: 1.25rem; }
+      .founder-banner::after, .founder-banner-text { display: none; }
+      .founder-head-m { display: block; margin-bottom: 1rem; }
+      .founder-head-m .founder-name { font-size: 22px; }
+    }
+    /* FUNDADOR (anterior) */
     .founder { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 2.5rem; align-items: start; }
     .founder-photo { width: 220px; height: 220px; border-radius: 16px; object-fit: cover; display: block; background: var(--bg-secondary); }
     .founder-name { font-size: 24px; font-weight: 500; letter-spacing: -0.4px; margin-bottom: 0.2rem; }
@@ -402,19 +419,24 @@
 <hr class="divider">
 
 <!-- FUNDADOR -->
-<div class="section" id="founder">
+<div class="section founder-section" id="founder">
   <p class="section-label">Fundador</p>
-  <div class="founder">
-    <img class="founder-photo" src="/img/fundador-israel-salas-velasco.jpg" alt="Israel Salas Velasco, fundador de SV Consultoría" width="220" height="220">
-    <div class="founder-bio">
+  <div class="founder-banner" role="img" aria-label="Israel Salas Velasco, fundador de SV Consultoría">
+    <div class="founder-banner-text">
       <h2 class="founder-name">Israel Salas Velasco</h2>
       <p class="founder-role">Fundador y director</p>
+    </div>
+  </div>
+  <div class="founder-head-m">
+    <p class="founder-name">Israel Salas Velasco</p>
+    <p class="founder-role">Fundador y director</p>
+  </div>
+  <div class="founder-bio">
       <p>Israel Salas Velasco fundó SV Consultoría para llevar a empresas en crecimiento la estructura y la disciplina de ejecución que normalmente solo tienen las organizaciones grandes. Tiene más de 15 años de experiencia en dirección de operaciones, estrategia comercial y desarrollo de equipos en México y Estados Unidos.</p>
       <p>Su trayectoria empezó del lado del empresario. Como socio y codirector de una empresa de automatización industrial encabezó su reestructuración financiera y operativa: participó en la definición de la estrategia de reestructuración de la deuda y en la negociación con el banco, restableció la liquidez, simplificó los procesos internos en 46 % y elevó el ticket promedio en 62.5 %. Después operó como franquiciatario una unidad de restaurante, con responsabilidad total sobre sus resultados, e implementó los controles de inventario y flujo de efectivo del negocio.</p>
       <p>En Estados Unidos ha transformado la operación de dos despachos de abogados. En el primero, donde llegó a director de proyectos especiales, construyó desde cero la función de recursos humanos, instaló indicadores en las áreas de admisión, ventas, legal y operaciones, integró sus sistemas de software y rediseñó el recorrido del cliente, desde el primer contacto hasta la entrega del servicio. En el segundo pasó de gerente a director de operaciones (COO) y director de ingresos (CRO): encabezó el primer plan estratégico de la firma en 30 años, redujo el tiempo de incorporación de clientes de varias semanas a menos de 48 horas, creó el departamento de facturación y el sistema de control financiero, y participó en la construcción del equipo que convirtió una práctica unipersonal en una firma rentable de 15 personas, con ingresos que se multiplicaron varias veces.</p>
       <p>Es diseñador industrial y tiene una maestría en Administración (MBA) en emprendimiento e innovación por el Tecnológico de Monterrey, donde hoy es profesor de cátedra en las facultades de negocios y de emprendimiento del campus Querétaro. Esa doble perspectiva —la operación diaria y el marco conceptual— es la base del método de la firma: diagnosticar con rigor, diseñar soluciones a la medida y acompañar su ejecución hasta que funcionen sin depender de nosotros.</p>
-      <a class="btn-outline" href="https://www.linkedin.com/in/israel-s-018b58181" target="_blank" rel="noopener">Ver perfil en LinkedIn</a>
-    </div>
+    <a class="btn-outline" href="https://www.linkedin.com/in/israel-s-018b58181" target="_blank" rel="noopener">Ver perfil en LinkedIn</a>
   </div>
 </div>
 
